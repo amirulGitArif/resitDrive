@@ -15,11 +15,16 @@
 - [ ] TypeScript passes (`npx tsc --noEmit`) (you)
 
 ## Phase 2: Google Integration
-- [ ] Google Cloud project, Drive API enabled, OAuth clients (iOS + Android)
-- [ ] Google Sign-In with drive.file scope only
-- [ ] Secure token handling, disconnect flow
-- [ ] Create resitDrive/ root + year/category folders (cached IDs)
-- [ ] Upload a sample image
+- [x] Setup docs for Google Cloud Console (docs/GOOGLE_SETUP.md)
+- [x] Google Sign-In, drive.file scope only, separate iOS/Android config
+- [x] No tokens stored by the app; fresh token per request; 401 retry once
+- [x] Connection status, reconnect banner, disconnect (never deletes files)
+- [x] Drive folder service (cache + search + create, no duplicates, stale-cache recovery)
+- [x] resitDrive/ root + year/category folders
+- [x] Sample image upload (connection test)
+- [ ] **Create OAuth clients, fill google.local.ts (you)**
+- [ ] **Run docs/PHASE2_TEST.md on Android and iOS (you)**
+- [ ] TypeScript passes (`npx tsc --noEmit`) (you)
 
 ## Phase 3: Receipt Capture
 ## Phase 4: Google Drive Upload and Queue

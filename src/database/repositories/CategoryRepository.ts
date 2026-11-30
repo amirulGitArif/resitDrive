@@ -1,4 +1,4 @@
-import { query } from '../client';
+import { query, queryOne } from '../client';
 import type { Category, CategorySummary } from '../../types';
 
 interface CategoryRow {
@@ -28,6 +28,11 @@ const toCategory = (r: CategoryRow): Category => ({
 });
 
 export const CategoryRepository = {
+  async getById(id: string): Promise<Category | null> {
+    const row = await queryOne<CategoryRow>('SELECT * FROM categories WHERE id = ?', [id]);
+    return row ? toCategory(row) : null;
+  },
+
   async getAll(activeOnly = true): Promise<Category[]> {
     const rows = await query<CategoryRow>(
       `SELECT * FROM categories ${activeOnly ? 'WHERE is_active = 1' : ''} ORDER BY rowid`,

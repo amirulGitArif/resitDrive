@@ -56,6 +56,18 @@ export const DriveFolderRepository = {
     return rows.map(toFolder);
   },
 
+  /** Forget a folder and everything cached beneath it (e.g. user deleted it in Drive). */
+  async removeSubtree(driveFolderId: string): Promise<void> {
+    const children = await query<{ drive_folder_id: string }>(
+      'SELECT drive_folder_id FROM drive_folders WHERE parent_folder_id = ?',
+      [driveFolderId],
+    );
+    for (const child of children) {
+      await DriveFolderRepository.removeSubtree(child.drive_folder_id);
+    }
+    await run('DELETE FROM drive_folders WHERE drive_folder_id = ?', [driveFolderId]);
+  },
+
   /** Clears the local cache only. Never touches anything in Google Drive. */
   async clearCache(): Promise<void> {
     await run('DELETE FROM drive_folders');

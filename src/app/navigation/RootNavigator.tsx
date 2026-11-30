@@ -17,7 +17,7 @@ export function RootNavigator() {
     <Stack.Navigator screenOptions={{ headerShown: false }}>
       {!isReady ? (
         <Stack.Screen name="Splash" component={SplashScreen} />
-      ) : authStatus === 'signedIn' ? (
+      ) : authStatus === 'signedIn' || authStatus === 'reauthRequired' ? (
         <Stack.Screen name="Main" component={MainTabs} />
       ) : (
         <Stack.Screen name="Welcome" component={WelcomeScreen} />

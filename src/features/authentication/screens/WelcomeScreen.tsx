@@ -1,5 +1,6 @@
 import React from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
+import { isGoogleConfigured } from '../../../app/config/google';
 import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { Logo } from '../../../components/Logo';
@@ -15,12 +16,12 @@ const POINTS = [
 ];
 
 export function WelcomeScreen() {
+  const signIn = useAuthStore(s => s.signIn);
   const setStatus = useAuthStore(s => s.setStatus);
-
-  const onSignIn = () => {
-    // Phase 2 wires this to @react-native-google-signin/google-signin.
-    Alert.alert('Coming in Phase 2', 'Google Sign-In is not implemented yet.');
-  };
+  const isBusy = useAuthStore(s => s.isBusy);
+  const authError = useAuthStore(s => s.authError);
+  const notice = useAuthStore(s => s.notice);
+  const configured = isGoogleConfigured();
 
   return (
     <Screen contentStyle={styles.content}>
@@ -38,11 +39,36 @@ export function WelcomeScreen() {
         ))}
       </Card>
 
-      <Button title="Sign in with Google" onPress={onSignIn} />
+      {notice ? (
+        <Card style={styles.noticeCard}>
+          <Text style={styles.noticeText}>{notice}</Text>
+        </Card>
+      ) : null}
+
+      {!configured ? (
+        <Card style={styles.errorCard}>
+          <Text style={styles.errorText}>
+            Google client IDs are not configured yet. Follow docs/GOOGLE_SETUP.md, then rebuild.
+          </Text>
+        </Card>
+      ) : null}
+
+      {authError ? (
+        <Card style={styles.errorCard}>
+          <Text style={styles.errorText}>{authError}</Text>
+        </Card>
+      ) : null}
+
+      <Button
+        title="Sign in with Google"
+        onPress={signIn}
+        loading={isBusy}
+        disabled={!configured}
+      />
 
       {__DEV__ ? (
         <Button
-          title="Skip (dev preview)"
+          title="Skip (dev preview, no Google)"
           variant="ghost"
           onPress={() => setStatus('signedIn')}
           style={styles.skip}
@@ -62,6 +88,10 @@ const styles = StyleSheet.create({
   hero: { alignItems: 'center', marginVertical: spacing.xl, gap: spacing.md },
   headline: { ...typography.heading, color: colors.text, textAlign: 'center' },
   card: { marginBottom: spacing.xl, gap: spacing.md },
+  noticeCard: { marginBottom: spacing.lg, backgroundColor: colors.primaryLight, borderColor: colors.primaryLight },
+  noticeText: { ...typography.body, color: colors.text },
+  errorCard: { marginBottom: spacing.lg, backgroundColor: colors.dangerLight, borderColor: colors.dangerLight },
+  errorText: { ...typography.body, color: colors.danger },
   pointRow: { flexDirection: 'row', gap: spacing.sm },
   dot: { ...typography.body, color: colors.primary },
   point: { ...typography.body, color: colors.text, flex: 1 },
