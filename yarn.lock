@@ -1456,6 +1456,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@dr.pogodin/react-native-fs@npm:^2.41.0":
+  version: 2.41.0
+  resolution: "@dr.pogodin/react-native-fs@npm:2.41.0"
+  dependencies:
+    buffer: ^6.0.3
+    http-status-codes: ^2.3.0
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: efc3496e387a889e4469ccdefaa6a6d50febd402fc25f417520174242408de8d9471c850a91911a645199c3123a04c0b4015dd32dab2e6e3ddd794c1d8fb3126
+  languageName: node
+  linkType: hard
+
 "@eslint-community/eslint-utils@npm:^4.2.0, @eslint-community/eslint-utils@npm:^4.9.1":
   version: 4.10.1
   resolution: "@eslint-community/eslint-utils@npm:4.10.1"
@@ -3418,6 +3431,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"buffer@npm:^6.0.3":
+  version: 6.0.3
+  resolution: "buffer@npm:6.0.3"
+  dependencies:
+    base64-js: ^1.3.1
+    ieee754: ^1.2.1
+  checksum: 5ad23293d9a731e4318e420025800b42bf0d264004c0286c8cc010af7a270c7a0f6522e84f54b9ad65cbd6db20b8badbfd8d2ebf4f80fa03dab093b89e68c3f9
+  languageName: node
+  linkType: hard
+
 "bytes@npm:3.1.2, bytes@npm:^3.1.2, bytes@npm:~3.1.2":
   version: 3.1.2
   resolution: "bytes@npm:3.1.2"
@@ -3648,6 +3671,7 @@ __metadata:
     "@babel/core": ^7.25.2
     "@babel/preset-env": ^7.25.3
     "@babel/runtime": ^7.25.0
+    "@dr.pogodin/react-native-fs": ^2.41.0
     "@op-engineering/op-sqlite": ^19.0.6
     "@react-native-community/cli": 20.2.0
     "@react-native-community/cli-platform-android": 20.2.0
@@ -3670,9 +3694,14 @@ __metadata:
     jest: ^29.6.3
     prettier: 2.8.8
     react: 19.3.0
+    react-hook-form: ^7.92.0
     react-native: 0.88.1
+    react-native-image-picker: ^8.3.0
+    react-native-nitro-image: ^0.15.2
+    react-native-nitro-modules: ^0.37.2
     react-native-safe-area-context: ^5.11.1
     react-native-screens: ^4.30.1
+    react-native-vision-camera: ^5.2.5
     react-test-renderer: 19.3.0
     typescript: ^6.0.3
     zustand: ^5.1.0
@@ -5191,6 +5220,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"http-status-codes@npm:^2.3.0":
+  version: 2.3.0
+  resolution: "http-status-codes@npm:2.3.0"
+  checksum: dae3b99e0155441b6df28e8265ff27c56a45f82c6092f736414233e9ccf063d5ea93c1e1279e8b499c4642e2538b37995c76b1640ed3f615d0e2883d3a1dcfd5
+  languageName: node
+  linkType: hard
+
 "https-proxy-agent@npm:^5.0.1":
   version: 5.0.1
   resolution: "https-proxy-agent@npm:5.0.1"
@@ -5227,7 +5263,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ieee754@npm:^1.1.13":
+"ieee754@npm:^1.1.13, ieee754@npm:^1.2.1":
   version: 1.2.1
   resolution: "ieee754@npm:1.2.1"
   checksum: 5144c0c9815e54ada181d80a0b810221a253562422e7c6c3a60b1901154184f49326ec239d618c416c1c5945a2e197107aee8d986a3dd836b53dffefd99b5e7e
@@ -6875,6 +6911,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"nitro-core@npm:0.37.2":
+  version: 0.37.2
+  resolution: "nitro-core@npm:0.37.2"
+  checksum: f0a065396a79ce680215afa8bcc8108c042b7d229aa307bf9f8380c7f67e82101dde1f409a44063b6dfcc32f7ba61c21e8179f957836a956a7a2b6115eef3c1f
+  languageName: node
+  linkType: hard
+
 "nocache@npm:^3.0.1":
   version: 3.0.4
   resolution: "nocache@npm:3.0.4"
@@ -7445,6 +7488,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-hook-form@npm:^7.92.0":
+  version: 7.92.0
+  resolution: "react-hook-form@npm:7.92.0"
+  peerDependencies:
+    "@types/react": "*"
+    react: ^16.8.0 || ^17 || ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: d0a73067b875c4f0bb5fd8751f19a840e8eea2df7ba28b19c6f0a9bef60c10d892b2cfbb0c32e97ce1647783de62cda43aa1d1716a4fcddd44c48d3ecb00cf33
+  languageName: node
+  linkType: hard
+
 "react-is@npm:^16.13.1":
   version: 16.13.1
   resolution: "react-is@npm:16.13.1"
@@ -7463,6 +7519,42 @@ __metadata:
   version: 19.3.1
   resolution: "react-is@npm:19.3.1"
   checksum: e66f96e15807a8d5948502a026780b53ac95f993c5772f999e4e71ab591d5632fcc7f966abf6a8208ec6a2b880473ad61eb4767c332571422b2852e93f4750dc
+  languageName: node
+  linkType: hard
+
+"react-native-image-picker@npm:^8.3.0":
+  version: 8.3.1
+  resolution: "react-native-image-picker@npm:8.3.1"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 149b01f9b38dc4f32c041649ac63c03498ea9178c54f369a958478da53430b98e10f509463e98ecee9ed82673fdfb729b0831ff8209c5ad6e8d7ef9d27a41ca1
+  languageName: node
+  linkType: hard
+
+"react-native-nitro-image@npm:^0.15.2":
+  version: 0.15.2
+  resolution: "react-native-nitro-image@npm:0.15.2"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-nitro-modules: "*"
+  peerDependenciesMeta:
+    react-native-nitro-modules:
+      optional: true
+  checksum: 04313b5995c402e173ddea286f9a40777b69d7f2f36e6b7b4566acf4a7279de695320bab95f6a8cb199e5ac52bf609214c2bcb6c574c83cf71357f9a6f97e87e
+  languageName: node
+  linkType: hard
+
+"react-native-nitro-modules@npm:^0.37.2":
+  version: 0.37.2
+  resolution: "react-native-nitro-modules@npm:0.37.2"
+  dependencies:
+    nitro-core: 0.37.2
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+  checksum: 094a4d87c0b57c7046c5f602e0be49d11d4d0f714e4151a45e0a7fe4dc6c2cd86d9ae14b4be46458cf528efa5b91d0624bdd5271cd2c494c57fa68c0a1e7217f
   languageName: node
   linkType: hard
 
@@ -7486,6 +7578,21 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 04e1ee936cb3f50074ada1498bebd5ccbaa6654e3a28fa1d5dde9f8458381343d8c1014d17e85fda8a3d36a96ecfae72872a583f84f7c23ad0eb2c5d2654cdc2
+  languageName: node
+  linkType: hard
+
+"react-native-vision-camera@npm:^5.2.5":
+  version: 5.2.5
+  resolution: "react-native-vision-camera@npm:5.2.5"
+  peerDependencies:
+    react: "*"
+    react-native: "*"
+    react-native-nitro-image: "*"
+    react-native-nitro-modules: ">=0.37.2"
+  peerDependenciesMeta:
+    react-native-nitro-modules:
+      optional: true
+  checksum: dd2b428b58b114b42334897eac3a167ea0f27172c2d93c3fda884ae0832b743ac7cd690d19f7e731427facc7c3b8889fb904c359bd00bb650be62edbfad548b3
   languageName: node
   linkType: hard
 

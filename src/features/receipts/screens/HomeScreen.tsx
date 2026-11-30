@@ -1,8 +1,7 @@
-import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
-import { useNavigation } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import type { MainTabParamList } from '../../../app/navigation/types';
+import type { RootStackParamList } from '../../../app/navigation/types';
 import { Button } from '../../../components/Button';
 import { Screen } from '../../../components/Screen';
 import { ReauthBanner } from '../../authentication/components/ReauthBanner';
@@ -14,7 +13,7 @@ import { ReceiptRow } from '../components/ReceiptRow';
 import { useHomeData } from '../hooks/useHomeData';
 
 export function HomeScreen() {
-  const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
+  const navigation = useNavigation<NavigationProp<RootStackParamList>>();
   const { data, loading, error, reload } = useHomeData();
 
   return (
@@ -46,7 +45,7 @@ export function HomeScreen() {
 
           <Button
             title="Capture receipt"
-            onPress={() => navigation.navigate('Capture')}
+            onPress={() => navigation.navigate('Camera')}
             style={styles.capture}
           />
 

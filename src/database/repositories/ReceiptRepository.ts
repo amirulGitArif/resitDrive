@@ -56,13 +56,13 @@ const SELECT_WITH_CATEGORY = `
 
 export const ReceiptRepository = {
   async create(input: NewReceiptInput): Promise<Receipt> {
-    const id = uuid();
+    const id = input.id ?? uuid();
     const now = nowISO();
     await run(
       `INSERT INTO receipts
         (id, merchant_name, receipt_date, amount, category_id, tax_year, notes,
          local_image_path, upload_status, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'draft', ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         input.merchantName?.trim() || null,
@@ -72,6 +72,7 @@ export const ReceiptRepository = {
         input.taxYear ?? taxYearFromDate(input.receiptDate),
         input.notes?.trim() || null,
         input.localImagePath,
+        input.uploadStatus ?? 'draft',
         now,
         now,
       ],

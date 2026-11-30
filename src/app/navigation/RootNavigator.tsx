@@ -4,6 +4,9 @@ import { SplashScreen } from '../../features/authentication/screens/SplashScreen
 import { WelcomeScreen } from '../../features/authentication/screens/WelcomeScreen';
 import { useAppStore } from '../../store/appStore';
 import { useAuthStore } from '../../store/authStore';
+import { CameraScreen } from '../../features/receipts/screens/CameraScreen';
+import { ReceiptFormScreen } from '../../features/receipts/screens/ReceiptFormScreen';
+import { ReviewScreen } from '../../features/receipts/screens/ReviewScreen';
 import { MainTabs } from './MainTabs';
 import type { RootStackParamList } from './types';
 
@@ -18,7 +21,16 @@ export function RootNavigator() {
       {!isReady ? (
         <Stack.Screen name="Splash" component={SplashScreen} />
       ) : authStatus === 'signedIn' || authStatus === 'reauthRequired' ? (
-        <Stack.Screen name="Main" component={MainTabs} />
+        <>
+          <Stack.Screen name="Main" component={MainTabs} />
+          <Stack.Screen
+            name="Camera"
+            component={CameraScreen}
+            options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'slide_from_bottom' }}
+          />
+          <Stack.Screen name="Review" component={ReviewScreen} options={{ gestureEnabled: false }} />
+          <Stack.Screen name="ReceiptForm" component={ReceiptFormScreen} />
+        </>
       ) : (
         <Stack.Screen name="Welcome" component={WelcomeScreen} />
       )}

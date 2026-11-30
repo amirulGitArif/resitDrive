@@ -43,6 +43,10 @@ export interface Receipt {
 }
 
 export interface NewReceiptInput {
+  /** Provide when the image file is already named after the receipt id. */
+  id?: string;
+  /** Defaults to 'draft'. Captured receipts are saved as 'pending' and queued for upload. */
+  uploadStatus?: UploadStatus;
   merchantName?: string | null;
   receiptDate: string;
   amount?: number | null;

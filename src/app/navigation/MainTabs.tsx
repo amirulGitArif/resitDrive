@@ -1,17 +1,20 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import type { NavigationProp } from '@react-navigation/native';
 import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '../../components/Icon';
 import { CategoriesScreen } from '../../features/categories/screens/CategoriesScreen';
-import { CaptureScreen } from '../../features/receipts/screens/CaptureScreen';
 import { HomeScreen } from '../../features/receipts/screens/HomeScreen';
 import { ReceiptListScreen } from '../../features/receipts/screens/ReceiptListScreen';
 import { SettingsScreen } from '../../features/settings/screens/SettingsScreen';
 import { colors } from '../../theme';
 import { CaptureTabButton } from './CaptureTabButton';
-import type { MainTabParamList } from './types';
+import type { MainTabParamList, RootStackParamList } from './types';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
+
+/** The Capture tab never shows a screen: pressing it opens the full-screen camera. */
+const EmptyScreen = () => null;
 
 const icon = (name: string) => ({ color }: { color: string }) => (
   <Icon name={name} color={color} />
@@ -42,8 +45,14 @@ export function MainTabs() {
       />
       <Tab.Screen
         name="Capture"
-        component={CaptureScreen}
+        component={EmptyScreen}
         options={{ tabBarLabel: () => null, tabBarButton: CaptureTabButton }}
+        listeners={({ navigation }) => ({
+          tabPress: e => {
+            e.preventDefault();
+            navigation.getParent<NavigationProp<RootStackParamList>>()?.navigate('Camera');
+          },
+        })}
       />
       <Tab.Screen
         name="Categories"
