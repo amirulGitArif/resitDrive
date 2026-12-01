@@ -4,13 +4,16 @@ import { Screen } from '../../../components/Screen';
 import { EmptyState, ErrorView, LoadingView } from '../../../components/StateViews';
 import { ReceiptRepository } from '../../../database/repositories';
 import { useFocusData } from '../../../hooks/useFocusData';
+import { useSyncStore } from '../../../store/syncStore';
 import { colors, radius, spacing, typography } from '../../../theme';
 import { ReceiptRow } from '../components/ReceiptRow';
 
 export function ReceiptListScreen() {
   const [search, setSearch] = useState('');
-  const { data, loading, error, reload } = useFocusData(() =>
-    ReceiptRepository.list({ search }),
+  const version = useSyncStore(st => st.version);
+  const { data, loading, error, reload } = useFocusData(
+    () => ReceiptRepository.list({ search }),
+    version,
   );
 
   // Re-query when the search text changes (focus reload is handled by the hook).

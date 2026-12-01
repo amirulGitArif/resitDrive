@@ -5,14 +5,17 @@ import { Button } from '../../../components/Button';
 import { Card } from '../../../components/Card';
 import { Screen } from '../../../components/Screen';
 import { getSchemaVersion } from '../../../database/migrations';
-import { ReceiptRepository } from '../../../database/repositories';
+import { ReceiptRepository, UploadQueueRepository } from '../../../database/repositories';
 import { useFocusData } from '../../../hooks/useFocusData';
 import { useAuthStore } from '../../../store/authStore';
+import { useSyncStore } from '../../../store/syncStore';
 import { colors, radius, spacing, typography } from '../../../theme';
 import { toISODate } from '../../../utils/date';
 import { errorMessage } from '../../../utils/format';
 import { driveErrorMessage } from '../../drive/types';
 import { uploadSampleImage } from '../../drive/upload/sampleUpload';
+import { syncManager } from '../../drive/upload/syncManager';
+import { uploadFailureMessage } from '../../drive/upload/uploadErrors';
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
@@ -46,13 +49,38 @@ export function SettingsScreen() {
   const setStatus = useAuthStore(s => s.setStatus);
   const [test, setTest] = useState<TestState>({ state: 'idle' });
 
+  const syncVersion = useSyncStore(st => st.version);
+  const isOnline = useSyncStore(st => st.isOnline);
+  const activeUploadId = useSyncStore(st => st.activeReceiptId);
+  const uploadProgress = useSyncStore(st => st.progress);
+
   const { data, reload } = useFocusData(async () => {
-    const [schema, stats] = await Promise.all([
+    const [schema, stats, queue] = await Promise.all([
       getSchemaVersion(),
       ReceiptRepository.getStats(new Date().getFullYear()),
+      UploadQueueRepository.getSummary(),
     ]);
-    return { schema, stats };
-  });
+    return { schema, stats, queue };
+  }, syncVersion);
+
+  const syncStatusText = (() => {
+    if (status === 'reauthRequired') {
+      return 'Paused: reconnect Google Drive';
+    }
+    if (status !== 'signedIn') {
+      return 'Not connected';
+    }
+    if (activeUploadId) {
+      return `Uploading… ${Math.round(uploadProgress * 100)}%`;
+    }
+    if (!isOnline) {
+      return 'Offline: waiting for connection';
+    }
+    if (data && data.queue.pending > 0) {
+      return 'Waiting to upload';
+    }
+    return 'All receipts synced';
+  })();
 
   const badge = STATUS_LABEL[status];
 
@@ -181,6 +209,32 @@ export function SettingsScreen() {
         <Row label="Failed uploads" value={String(data?.stats.failedCount ?? '–')} />
         <Row label="Database schema" value={data ? `v${data.schema}` : '–'} />
       </Card>
+
+      <Text style={styles.section}>Google Drive sync</Text>
+      <Card style={styles.card}>
+        <Row label="Status" value={syncStatusText} />
+        <Row label="Waiting to upload" value={String(data ? data.queue.pending + data.queue.uploading : '–')} />
+        <Row label="Failed" value={String(data?.queue.failed ?? '–')} />
+        {data && data.queue.failed > 0 ? (
+          <Text style={styles.errorText}>{uploadFailureMessage(data.queue.lastFailureCode)}</Text>
+        ) : null}
+      </Card>
+      <Button
+        title="Sync now"
+        variant="secondary"
+        onPress={() => syncManager.syncNow()}
+        disabled={status !== 'signedIn'}
+        style={styles.gap}
+      />
+      {data && data.queue.failed > 0 ? (
+        <Button
+          title="Retry failed uploads"
+          variant="secondary"
+          onPress={() => syncManager.retryAllFailed()}
+          disabled={status !== 'signedIn'}
+          style={styles.gap}
+        />
+      ) : null}
 
       <Text style={styles.section}>About</Text>
       <Card style={styles.card}>

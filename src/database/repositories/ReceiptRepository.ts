@@ -154,6 +154,50 @@ export const ReceiptRepository = {
     };
   },
 
+  /** Records a confirmed upload: Drive IDs + completed status. */
+  async markUploaded(
+    id: string,
+    info: {
+      driveFileId: string;
+      driveFileName: string;
+      driveFolderId: string | null;
+      driveWebViewLink: string | null;
+    },
+  ): Promise<void> {
+    await run(
+      `UPDATE receipts
+          SET drive_file_id = ?, drive_file_name = ?, drive_folder_id = ?,
+              drive_web_view_link = ?, upload_status = 'completed', updated_at = ?
+        WHERE id = ?`,
+      [info.driveFileId, info.driveFileName, info.driveFolderId, info.driveWebViewLink, nowISO(), id],
+    );
+  },
+
+  async setDriveFileName(id: string, name: string): Promise<void> {
+    await run('UPDATE receipts SET drive_file_name = ?, updated_at = ? WHERE id = ?', [
+      name,
+      nowISO(),
+      id,
+    ]);
+  },
+
+  /** True if ANY other receipt (even soft-deleted) already uses this Drive file name. */
+  async isDriveFileNameTaken(name: string, excludeId: string): Promise<boolean> {
+    const row = await queryOne<{ x: number }>(
+      'SELECT 1 AS x FROM receipts WHERE drive_file_name = ? AND id != ? LIMIT 1',
+      [name, excludeId],
+    );
+    return row != null;
+  },
+
+  /** Receipts left as 'uploading' by a killed app go back to 'pending'. */
+  async resetUploadingToPending(): Promise<void> {
+    await run(
+      "UPDATE receipts SET upload_status = 'pending', updated_at = ? WHERE upload_status = 'uploading'",
+      [nowISO()],
+    );
+  },
+
   async updateUploadStatus(id: string, status: UploadStatus): Promise<void> {
     await run('UPDATE receipts SET upload_status = ?, updated_at = ? WHERE id = ?', [
       status,

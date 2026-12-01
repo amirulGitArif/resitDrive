@@ -6,11 +6,15 @@ import { colors, radius, spacing, typography } from '../../../theme';
 import type { Receipt } from '../../../types';
 import { formatDisplayDate } from '../../../utils/date';
 import { formatRM } from '../../../utils/format';
+import { useSyncStore } from '../../../store/syncStore';
 import { isSamplePath, resolveReceiptPath } from '../capture/receiptFiles';
 import { StatusBadge } from './StatusBadge';
 
 export function ReceiptRow({ receipt }: { receipt: Receipt }) {
   const hasImage = !isSamplePath(receipt.localImagePath);
+  const livePercent = useSyncStore(st =>
+    st.activeReceiptId === receipt.id ? Math.round(st.progress * 100) : null,
+  );
   return (
     <Card style={styles.card}>
       <View style={styles.wrap}>
@@ -31,7 +35,10 @@ export function ReceiptRow({ receipt }: { receipt: Receipt }) {
             <Text style={styles.meta} numberOfLines={1}>
               {formatDisplayDate(receipt.receiptDate)} · {receipt.categoryName ?? receipt.categoryId}
             </Text>
-            <StatusBadge status={receipt.uploadStatus} />
+            <StatusBadge
+              status={receipt.uploadStatus}
+              label={livePercent != null ? `Uploading ${livePercent}%` : undefined}
+            />
           </View>
         </View>
       </View>

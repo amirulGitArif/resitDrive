@@ -2123,6 +2123,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@react-native-community/netinfo@npm:^12.0.1":
+  version: 12.0.1
+  resolution: "@react-native-community/netinfo@npm:12.0.1"
+  peerDependencies:
+    react: "*"
+    react-native: ">=0.59"
+  checksum: 1b01d5840df4a3b71acb70e755e956d891be27557ec5e166f6f3f173ac7f061f73fc7b705b03bc1444626d81b81d20cbb2f3e35cee149268f97e2cfa8341f823
+  languageName: node
+  linkType: hard
+
 "@react-native-google-signin/google-signin@npm:^17.0.0":
   version: 17.0.0
   resolution: "@react-native-google-signin/google-signin@npm:17.0.0"
@@ -3676,6 +3686,7 @@ __metadata:
     "@react-native-community/cli": 20.2.0
     "@react-native-community/cli-platform-android": 20.2.0
     "@react-native-community/cli-platform-ios": 20.2.0
+    "@react-native-community/netinfo": ^12.0.1
     "@react-native-google-signin/google-signin": ^17.0.0
     "@react-native/babel-preset": 0.88.1
     "@react-native/eslint-config": 0.88.1

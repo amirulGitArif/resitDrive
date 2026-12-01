@@ -2,6 +2,7 @@ import { query, run, withTransaction } from '../client';
 import { nowISO } from '../../utils/date';
 import { migration001 } from './001_initial';
 import { migration002 } from './002_app_settings';
+import { migration003 } from './003_upload_queue_sync';
 
 export interface Migration {
   version: number;
@@ -10,7 +11,7 @@ export interface Migration {
 }
 
 /** Append new migrations here. Never edit one that has shipped. */
-export const MIGRATIONS: Migration[] = [migration001, migration002];
+export const MIGRATIONS: Migration[] = [migration001, migration002, migration003];
 
 export async function runMigrations(): Promise<void> {
   await run('PRAGMA foreign_keys = ON');

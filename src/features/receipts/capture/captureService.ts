@@ -11,6 +11,7 @@
 import type { Image } from 'react-native-nitro-image';
 import { withTransaction } from '../../../database/client';
 import { ReceiptRepository, UploadQueueRepository } from '../../../database/repositories';
+import { kick as kickUploads } from '../../drive/upload/syncManager';
 import type { CaptureItem } from '../../../store/captureStore';
 import type { Receipt } from '../../../types';
 import { uuid } from '../../../utils/uuid';
@@ -117,6 +118,7 @@ export async function saveReceipt(item: CaptureItem, input: ReceiptFormInput): P
     });
     // 3. The staged working copy is no longer needed (the final copy is kept).
     await deleteFileQuiet(item.path);
+    kickUploads(); // start uploading right away if online and connected
     return receipt;
   } catch (e) {
     await deleteFileQuiet(absolutePath);

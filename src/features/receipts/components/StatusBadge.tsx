@@ -11,11 +11,11 @@ const CONFIG: Record<UploadStatus, { label: string; bg: string; fg: string }> = 
   failed: { label: 'Failed', bg: colors.dangerLight, fg: colors.danger },
 };
 
-export function StatusBadge({ status }: { status: UploadStatus }) {
+export function StatusBadge({ status, label }: { status: UploadStatus; label?: string }) {
   const c = CONFIG[status];
   return (
     <View style={[styles.badge, { backgroundColor: c.bg }]}>
-      <Text style={[styles.text, { color: c.fg }]}>{c.label}</Text>
+      <Text style={[styles.text, { color: c.fg }]}>{label ?? c.label}</Text>
     </View>
   );
 }

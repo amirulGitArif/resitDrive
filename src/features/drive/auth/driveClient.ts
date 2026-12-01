@@ -19,7 +19,7 @@ export function setAuthFailureHandler(handler: (() => void) | null): void {
   onAuthFailure = handler;
 }
 
-function toDriveError(e: AxiosError): DriveError {
+export function toDriveError(e: AxiosError): DriveError {
   const status = e.response?.status;
   if (!e.response) {
     return new DriveError('network', 'Network error');
@@ -32,6 +32,9 @@ function toDriveError(e: AxiosError): DriveError {
   }
   if (status === 404) {
     return new DriveError('not_found', 'Not found', status, reason);
+  }
+  if (status === 409) {
+    return new DriveError('conflict', 'Conflict', status, reason);
   }
   if (status === 429) {
     return new DriveError('rate_limit', 'Rate limited', status, reason);

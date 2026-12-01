@@ -5,6 +5,7 @@ import type { RootStackParamList } from '../../../app/navigation/types';
 import { Button } from '../../../components/Button';
 import { Screen } from '../../../components/Screen';
 import { ReauthBanner } from '../../authentication/components/ReauthBanner';
+import { SyncStatusCard } from '../../drive/upload/SyncStatusCard';
 import { EmptyState, ErrorView, LoadingView } from '../../../components/StateViews';
 import { StatCard } from '../../../components/StatCard';
 import { colors, radius, spacing, typography } from '../../../theme';
@@ -19,6 +20,7 @@ export function HomeScreen() {
   return (
     <Screen title="Welcome back" subtitle="Your receipts at a glance">
       <ReauthBanner />
+      <SyncStatusCard />
       {loading ? <LoadingView /> : null}
       {!loading && error && !data ? <ErrorView message={error} onRetry={reload} /> : null}
 

@@ -3,6 +3,7 @@ export type DriveErrorKind =
   | 'auth'
   | 'permission'
   | 'not_found'
+  | 'conflict'
   | 'rate_limit'
   | 'quota'
   | 'server'
@@ -37,6 +38,8 @@ export function driveErrorMessage(e: unknown): string {
         return 'Your Google Drive storage is full.';
       case 'rate_limit':
         return 'Google Drive is busy. Try again in a moment.';
+      case 'conflict':
+        return 'A file with this identity already exists in Google Drive.';
       case 'not_found':
         return 'A Drive folder or file could not be found.';
       case 'server':
